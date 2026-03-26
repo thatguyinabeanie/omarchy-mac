@@ -1,0 +1,47 @@
+#!/bin/bash
+# Install extended developer tools (interactive multi-select)
+
+if omarchy-cmd-missing gum; then
+  echo "gum is required for interactive selection"
+  exit 1
+fi
+
+echo "Select dev tools to install (space to select, enter to confirm):"
+
+tools=$(gum choose --no-limit \
+  "delta (syntax-highlighted git diffs)" \
+  "carapace (multi-shell completions)" \
+  "hyperfine (CLI benchmarking)" \
+  "glow (terminal markdown renderer)" \
+  "procs (modern ps replacement)" \
+  "bottom (system monitor)" \
+  "television (fuzzy file finder)" \
+  "sesh (tmux session manager)" \
+  "zoxide (smart cd replacement)")
+
+if [[ -z $tools ]]; then
+  echo "No tools selected"
+  exit 0
+fi
+
+while IFS= read -r tool; do
+  case "$tool" in
+    *delta*) omarchy-pkg-add git-delta ;;
+    *carapace*) omarchy-pkg-add carapace-bin ;;
+    *hyperfine*) omarchy-pkg-add hyperfine ;;
+    *glow*) omarchy-pkg-add glow ;;
+    *procs*) omarchy-pkg-add procs ;;
+    *bottom*) omarchy-pkg-add bottom ;;
+    *television*) omarchy-pkg-add television ;;
+    *sesh*)
+      if omarchy-cmd-missing mise; then
+        echo "mise is required for sesh. Install dev environment first."
+      else
+        mise use -g sesh
+      fi
+      ;;
+    *zoxide*) omarchy-pkg-add zoxide ;;
+  esac
+done <<< "$tools"
+
+echo "Dev tools installed."

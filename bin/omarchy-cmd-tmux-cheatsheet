@@ -1,0 +1,45 @@
+#!/bin/bash
+# Interactive tmux keybinding cheat sheet using fzf
+
+if omarchy-cmd-missing fzf; then
+  echo "fzf is required for the cheat sheet"
+  exit 1
+fi
+
+# Define keybindings inline (no external file dependency)
+cheatsheet() {
+  cat << 'EOF'
+C-Space          Prefix key
+Prefix + h       Split horizontal
+Prefix + v       Split vertical
+Prefix + x       Kill pane
+Prefix + z       Toggle pane zoom
+Prefix + c       New window
+Prefix + k       Kill window
+Prefix + r       Rename window
+Prefix + S       Choose session
+Prefix + T       Sesh session picker
+Prefix + t       Toggle status bar
+Prefix + ?       This cheat sheet
+C-h/j/k/l       Navigate panes (vim-style)
+M-1..9           Select window 1-9
+M-Left/Right     Previous/next window
+C-S-p/n          Swap window left/right
+Prefix + [       Enter copy mode
+v (copy mode)    Begin selection
+y (copy mode)    Copy and exit
+Prefix + I       Install TPM plugins
+Prefix + C-s     Save session (resurrect)
+Prefix + C-r     Restore session (resurrect)
+EOF
+}
+
+cheatsheet | fzf --ansi \
+  --no-sort \
+  --reverse \
+  --no-info \
+  --pointer=">" \
+  --prompt="Search: " \
+  --border=rounded \
+  --border-label=" Tmux Cheat Sheet " \
+  --preview-window=hidden

@@ -1,5 +1,8 @@
 # See https://git-scm.com/docs/git-config
 
+[include]
+  path = config-overlay
+
 [alias]
 	co = checkout
 	br = branch

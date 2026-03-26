@@ -1,0 +1,51 @@
+#!/bin/bash
+# Install creative applications (interactive multi-select)
+
+if omarchy-cmd-missing gum; then
+  echo "gum is required for interactive selection"
+  exit 1
+fi
+
+echo "Select creative apps to install (space to select, enter to confirm):"
+
+apps=$(gum choose --no-limit \
+  "DaVinci Resolve (video editing, x86_64 only)" \
+  "Blender (3D modeling)" \
+  "GIMP (image editing)" \
+  "Inkscape (vector graphics)" \
+  "Audacity (audio editing)" \
+  "OBS Studio (screen recording)" \
+  "OrcaSlicer (3D printer slicer)" \
+  "PrusaSlicer (3D printer slicer)" \
+  "Cura (3D printer slicer)" \
+  "FreeCAD (parametric CAD)" \
+  "OpenSCAD (code-based 3D modeling)")
+
+if [[ -z $apps ]]; then
+  echo "No apps selected"
+  exit 0
+fi
+
+while IFS= read -r app; do
+  case "$app" in
+    *DaVinci*)
+      if [[ $(uname -m) == "x86_64" ]]; then
+        omarchy-pkg-add davinci-resolve
+      else
+        echo "DaVinci Resolve requires x86_64. Skipping on $(uname -m)."
+      fi
+      ;;
+    *Blender*) omarchy-pkg-add blender ;;
+    *GIMP*) omarchy-pkg-add gimp ;;
+    *Inkscape*) omarchy-pkg-add inkscape ;;
+    *Audacity*) omarchy-pkg-add audacity ;;
+    *OBS*) omarchy-pkg-add obs-studio ;;
+    *OrcaSlicer*) omarchy-pkg-add orca-slicer ;;
+    *PrusaSlicer*) omarchy-pkg-add prusaslicer ;;
+    *Cura*) omarchy-pkg-add cura-bin ;;
+    *FreeCAD*) omarchy-pkg-add freecad ;;
+    *OpenSCAD*) omarchy-pkg-add openscad ;;
+  esac
+done <<< "$apps"
+
+echo "Creative apps installed."

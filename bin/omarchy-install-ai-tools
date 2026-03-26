@@ -1,0 +1,43 @@
+#!/bin/bash
+# Install optional AI coding agents
+# All installed via npm (using mise-managed Node)
+
+if omarchy-cmd-missing node; then
+  echo "Node.js is required. Install it first with: omarchy-install-dev-env"
+  exit 1
+fi
+
+if omarchy-cmd-missing gum; then
+  echo "gum is required for interactive selection"
+  exit 1
+fi
+
+echo "Select AI tools to install (space to select, enter to confirm):"
+
+tools=$(gum choose --no-limit \
+  "GitHub Copilot CLI (@github/copilot)" \
+  "Google Gemini CLI (@google/gemini-cli)" \
+  "OpenAI Codex (@openai/codex)" \
+  "Augment Code (@augmentcode/auggie)" \
+  "Charm Mods (charmbracelet/mods)")
+
+if [[ -z $tools ]]; then
+  echo "No tools selected"
+  exit 0
+fi
+
+while IFS= read -r tool; do
+  case "$tool" in
+    *copilot*) npm install -g @github/copilot ;;
+    *gemini*) npm install -g @google/gemini-cli ;;
+    *codex*) npm install -g @openai/codex ;;
+    *auggie*) npm install -g @augmentcode/auggie ;;
+    *mods*)
+      if omarchy-cmd-missing mods; then
+        omarchy-pkg-add mods
+      fi
+      ;;
+  esac
+done <<< "$tools"
+
+echo "AI tools installed."

@@ -1,0 +1,51 @@
+#!/bin/bash
+# Install TPM (Tmux Plugin Manager) and recommended plugins
+
+set -e
+
+TPM_DIR="$HOME/.tmux/plugins/tpm"
+
+if [[ -d $TPM_DIR ]]; then
+  echo "TPM already installed at $TPM_DIR"
+else
+  echo "Installing TPM..."
+  git clone --depth=1 https://github.com/tmux-plugins/tpm "$TPM_DIR"
+  echo "TPM installed."
+fi
+
+# Write plugin list for TPM
+PLUGIN_CONF="$HOME/.config/tmux/tmux.plugins.conf"
+mkdir -p "$(dirname "$PLUGIN_CONF")"
+
+cat > "$PLUGIN_CONF" << 'PLUGINS'
+# TPM plugins — managed by omarchy-setup-tmux-plugins
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-yank'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @plugin 'christoomey/vim-tmux-navigator'
+set -g @plugin 'tmux-plugins/tmux-battery'
+set -g @plugin 'tmux-plugins/tmux-cpu'
+
+# Plugin settings
+set -g @resurrect-capture-pane-contents 'on'
+set -g @resurrect-strategy-nvim 'session'
+set -g @continuum-restore 'on'
+set -g @continuum-save-interval '15'
+PLUGINS
+
+echo "Plugin config written to $PLUGIN_CONF"
+echo ""
+echo "To finish setup:"
+echo "  1. Start tmux"
+echo "  2. Press C-Space + I (capital I) to install plugins"
+echo ""
+echo "Or run: tmux source ~/.config/tmux/tmux.conf && ~/.tmux/plugins/tpm/bin/install_plugins"
+
+# Auto-install if tmux is running
+if tmux info &>/dev/null 2>&1; then
+  echo "Installing plugins..."
+  "$TPM_DIR/bin/install_plugins"
+  echo "Plugins installed."
+fi

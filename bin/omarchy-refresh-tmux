@@ -3,4 +3,6 @@
 # Overwrite the user tmux config with the Omarchy default and reload tmux.
 
 omarchy-refresh-config tmux/tmux.conf
+omarchy-refresh-config tmux/tmux.keybindings.conf
+omarchy-refresh-config tmux/tmux.status.conf
 omarchy-restart-tmux

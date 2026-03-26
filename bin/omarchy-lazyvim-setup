@@ -29,4 +29,15 @@ git clone --depth=1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
 # Remove .git to detach from upstream
 rm -rf "$HOME/.config/nvim/.git"
 
+# Copy omarchy neovim overlay configs
+if [[ -d "$OMARCHY_PATH/config/nvim" ]]; then
+  echo "[INFO] Copying omarchy neovim configs..."
+  cp -r "$OMARCHY_PATH/config/nvim/lua" "$HOME/.config/nvim/"
+  echo "[OK] Omarchy neovim configs applied"
+elif [[ -d "$HOME/.local/share/omarchy/config/nvim" ]]; then
+  echo "[INFO] Copying omarchy neovim configs..."
+  cp -r "$HOME/.local/share/omarchy/config/nvim/lua" "$HOME/.config/nvim/"
+  echo "[OK] Omarchy neovim configs applied"
+fi
+
 echo "[OK] LazyVim config installed to $HOME/.config/nvim"
