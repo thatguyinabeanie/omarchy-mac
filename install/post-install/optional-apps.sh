@@ -29,3 +29,24 @@ if [[ -x "$OMARCHY_BIN/omarchy-install-bottles" ]]; then
     "$OMARCHY_BIN/omarchy-install-bottles"
   fi
 fi
+
+# Offer extended dev tools
+if [[ -x "$OMARCHY_BIN/omarchy-install-dev-tools" ]]; then
+  if command -v gum &>/dev/null && gum confirm "Install extended dev tools (delta, glow, hyperfine, etc.)?"; then
+    "$OMARCHY_BIN/omarchy-install-dev-tools"
+  fi
+fi
+
+# Offer Kubernetes tools
+if [[ -x "$OMARCHY_BIN/omarchy-install-k8s-tools" ]]; then
+  if command -v gum &>/dev/null && gum confirm "Install Kubernetes tools (kubectl, helm, k9s, etc.)?"; then
+    "$OMARCHY_BIN/omarchy-install-k8s-tools"
+  fi
+fi
+
+# Offer AI tools
+if [[ -x "$OMARCHY_BIN/omarchy-install-ai-tools" ]]; then
+  if command -v gum &>/dev/null && gum confirm "Install additional AI coding tools?"; then
+    "$OMARCHY_BIN/omarchy-install-ai-tools"
+  fi
+fi

@@ -1,0 +1,33 @@
+#!/bin/bash
+# Install Kubernetes tools (interactive multi-select)
+
+if omarchy-cmd-missing gum; then
+  echo "gum is required for interactive selection"
+  exit 1
+fi
+
+echo "Select Kubernetes tools to install (space to select, enter to confirm):"
+
+tools=$(gum choose --no-limit \
+  "kubectl (Kubernetes CLI)" \
+  "helm (Kubernetes package manager)" \
+  "k9s (Kubernetes TUI)" \
+  "kubectx (context switcher)" \
+  "kubens (namespace switcher)")
+
+if [[ -z $tools ]]; then
+  echo "No tools selected"
+  exit 0
+fi
+
+while IFS= read -r tool; do
+  case "$tool" in
+    *kubectl*) omarchy-pkg-add kubectl ;;
+    *helm*) omarchy-pkg-add helm ;;
+    *k9s*) omarchy-pkg-add k9s ;;
+    *kubectx*) omarchy-pkg-add kubectx ;;
+    *kubens*) omarchy-pkg-add kubens ;;
+  esac
+done <<< "$tools"
+
+echo "Kubernetes tools installed."
