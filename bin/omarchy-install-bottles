@@ -1,0 +1,16 @@
+#!/bin/bash
+# Install Bottles (Wine prefix manager) for running Windows/macOS apps
+
+# Install flatpak if not present
+if omarchy-cmd-missing flatpak; then
+  echo "Installing flatpak..."
+  omarchy-pkg-add flatpak
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+fi
+
+echo "Installing Bottles..."
+flatpak install -y flathub com.usebottles.bottles
+
+echo "Bottles installed. Run with: flatpak run com.usebottles.bottles"
+echo ""
+echo "To configure a prefix for creative apps, run: omarchy-setup-bottles"

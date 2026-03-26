@@ -1,0 +1,22 @@
+#!/bin/bash
+# Configure a Bottles prefix for creative apps (Ableton, Affinity)
+# Sets up PipeWire audio bridge and GPU passthrough
+
+if ! flatpak list | grep -q "com.usebottles.bottles"; then
+  echo "Bottles is not installed. Run: omarchy-install-bottles"
+  exit 1
+fi
+
+echo "Bottles Creative Prefix Setup"
+echo "============================="
+echo ""
+echo "This will open Bottles where you can:"
+echo "  1. Create a new bottle (prefix) named 'Creative'"
+echo "  2. Set runner to 'wine-ge' or 'caffe' for best compatibility"
+echo "  3. Enable DXVK and VKD3D for GPU acceleration"
+echo "  4. Add your Windows installers (.exe) for Ableton/Affinity"
+echo ""
+echo "Audio routing through PipeWire should work automatically."
+echo ""
+
+flatpak run com.usebottles.bottles

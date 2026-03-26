@@ -15,3 +15,17 @@ if [ -x "$OMARCHY_BIN/omarchy-install-1password" ]; then
         echo "  omarchy-install-1password"
     }
 fi
+
+# Offer creative suite installation
+if [[ -x "$OMARCHY_BIN/omarchy-install-creative-suite" ]]; then
+  if command -v gum &>/dev/null && gum confirm "Install creative apps (Blender, GIMP, OBS, etc.)?"; then
+    "$OMARCHY_BIN/omarchy-install-creative-suite"
+  fi
+fi
+
+# Offer Bottles (Windows app compatibility)
+if [[ -x "$OMARCHY_BIN/omarchy-install-bottles" ]]; then
+  if command -v gum &>/dev/null && gum confirm "Install Bottles for Windows/macOS app compatibility?"; then
+    "$OMARCHY_BIN/omarchy-install-bottles"
+  fi
+fi
