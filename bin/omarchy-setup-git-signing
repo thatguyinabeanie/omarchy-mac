@@ -1,0 +1,43 @@
+#!/bin/bash
+# Interactive setup for git commit signing (SSH or GPG)
+
+echo "Git Commit Signing Setup"
+echo "========================"
+echo ""
+
+if omarchy-cmd-missing gum; then
+  echo "gum is required for interactive setup. Install it first."
+  exit 1
+fi
+
+method=$(gum choose "SSH key" "GPG key" "Skip (no signing)")
+
+case "$method" in
+  "SSH key")
+    key_path=$(gum input --placeholder "Path to SSH key (e.g., ~/.ssh/id_ed25519)")
+    if [[ -f "${key_path/#\~/$HOME}" ]]; then
+      git config --global gpg.format ssh
+      git config --global user.signingkey "${key_path/#\~/$HOME}"
+      git config --global commit.gpgsign true
+      echo "SSH signing configured with $key_path"
+    else
+      echo "Key not found: $key_path"
+      exit 1
+    fi
+    ;;
+  "GPG key")
+    key_id=$(gum input --placeholder "GPG key ID")
+    if [[ -n $key_id ]]; then
+      git config --global gpg.format openpgp
+      git config --global user.signingkey "$key_id"
+      git config --global commit.gpgsign true
+      echo "GPG signing configured with key $key_id"
+    else
+      echo "No key ID provided"
+      exit 1
+    fi
+    ;;
+  "Skip (no signing)")
+    echo "Skipping signing setup"
+    ;;
+esac
